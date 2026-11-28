@@ -2,18 +2,22 @@
 import Analytics from '@vercel/analytics/astro';
 export const prerender = true;
 import SocialLinks from "../../components/SocialLinks.astro";
+import Footer from "../../components/Footer.astro";
 
 // Emmy STACK01 — products page (/products). Styles: /style/index-style.css + /style/products-style.css
 const site = "https://emmystack01.com";
 const url = `${site}/products`;
 const org = `${site}/#organization`;
-const title = "Digital Products | Emmy STACK01";
-const desc = "Explore digital products from Emmy STACK01, including our Digital Business Card for creators, entrepreneurs and professionals.";
+const title = "Digital Products & Software | Emmy STACK01";
+const desc = "Explore software, digital products and practical tools by Emmy STACK01 for creators, professionals, entrepreneurs and businesses.";
 const ogDesc = "Explore Emmy STACK01 digital products, including our professional Digital Business Card.";
 const ogImage = `${site}/asset/og-products.png`;
 const productUrl = `${site}/products/digital-business-card`;
 // Tip: rename this file to remove the spaces (e.g. checkout-our-demos-preview.png) and update the path here.
 const cardImage = "/asset/" + encodeURIComponent("product-card-design-1920x1080.png");
+// Emmy Games is hosted separately (Cloudflare Pages), so every link to it is absolute.
+const gamesUrl = "https://game.emmystack01.com";
+const gamesImage = "/asset/emmy-games-player.webp";
 
 const tools = [
   { n: "Website Auditor", s: "website-auditor", i: "ri-shield-check-line" },
@@ -183,18 +187,41 @@ const schema = {
         <div class="pd-inner">
             <div class="pd-copy">
                 <h1><span class="l1">Emmy STACK01</span><span class="l2">Digital products &amp; tools</span></h1>
-                <p>Explore digital products and tools built by Emmy STACK01 for professionals, creators, entrepreneurs and modern businesses.</p>
+                <p>Explore software, digital products and tools built for creators, professionals, entrepreneurs and businesses.</p>
                 <a class="hero-cta" href="#products">Explore the stack</a>
             </div>
-            <div class="pd-stage">
-                <div class="pd-float">
-                    <div class="pd-phone" id="phone">
-                        <div class="pd-bar" aria-hidden="true"></div>
-                        <video autoplay muted loop playsinline preload="metadata" aria-label="Preview of a digital business card website scrolling on a phone">
-                            <source src="/asset/digital-business-card.webm" type="video/webm">
-                        </video>
-                        <div class="pd-glare" aria-hidden="true"></div>
+            <div class="pd-stage" id="stage">
+                <!-- Two previews share one spot and take turns (see the script below). Without JS only the first shows. -->
+                <div class="pd-rotor">
+                    <div class="pd-slide is-active" data-slide="card">
+                        <div class="pd-float">
+                            <div class="pd-phone" id="phone">
+                                <div class="pd-bar" aria-hidden="true"></div>
+                                <video autoplay muted loop playsinline preload="metadata" aria-label="Preview of a digital business card website scrolling on a phone">
+                                    <source src="/asset/digital-business-card.webm" type="video/webm">
+                                </video>
+                                <div class="pd-glare" aria-hidden="true"></div>
+                            </div>
+                        </div>
                     </div>
+                    <div class="pd-slide" data-slide="games" aria-hidden="true">
+                        <div class="pd-float pd-float--b">
+                            <a class="pd-console" href={gamesUrl} rel="noopener" aria-label="Visit Emmy Games, browser games by Emmy STACK01" tabindex="-1">
+                                <span class="pd-sky" aria-hidden="true"></span>
+                                <span class="pd-g-coin g1" aria-hidden="true"></span><span class="pd-g-coin g2" aria-hidden="true"></span>
+                                <span class="pd-g-hud" aria-hidden="true"><i class="ri-gamepad-fill"></i> Player 1 ready</span>
+                                <span class="pd-g-title" aria-hidden="true"><b>Emmy</b><b>Games</b></span>
+                                <span class="pd-g-load" aria-hidden="true"><small>Emmy Hustle · in development</small><span class="pd-g-bar"><i></i></span></span>
+                                <span class="pd-g-floor" aria-hidden="true"></span>
+                                <img class="pd-g-player" src={gamesImage} width="477" height="523" alt="" decoding="async">
+                                <span class="pd-glare" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pd-dots" role="group" aria-label="Choose a preview" hidden>
+                    <button type="button" class="pd-dot is-active" aria-label="Show the Digital Business Card preview" aria-pressed="true"></button>
+                    <button type="button" class="pd-dot" aria-label="Show the Emmy Games preview" aria-pressed="false"></button>
                 </div>
             </div>
         </div>
@@ -203,7 +230,7 @@ const schema = {
     <main>
         <section id="products" class="section pd-products" aria-labelledby="products-title">
             <div class="pd-head">
-                <h2 class="sec-title" id="products-title">Digital products</h2>
+                <h2 class="sec-title" id="products-title">Our products</h2>
                 <div class="accent-line"></div>
             </div>
 
@@ -212,7 +239,7 @@ const schema = {
                     <div class="pd-body">
                         <span class="pd-badge">Flagship</span>
                         <h3>Digital Business Card Website</h3>
-                        <p class="desc">A professional digital business card website built to share your contact details, social links, work and services from one simple online profile.</p>
+                        <p class="desc">A professional digital identity website for sharing your contact details, social links, work and services in one place.</p>
                         <div class="pd-foot">
                             <p class="pd-price"><small>One-time</small><strong>$60</strong></p>
                             <a href="/products/digital-business-card" class="btn-white">View product</a>
@@ -224,32 +251,29 @@ const schema = {
                         <span class="pd-chip" aria-hidden="true">View product <i class="ri-arrow-right-up-line"></i></span>
                     </a>
                 </article>
+
+                <article class="pd-card pd-card--flip reveal">
+                    <div class="pd-body">
+                        <span class="pd-badge">New</span>
+                        <h3>Emmy Games</h3>
+                        <p class="desc">Browser-based games and interactive experiences by Emmy STACK01. Emmy Hustle, our first 2D adventure game, is in development.</p>
+                        <div class="pd-foot">
+                            <p class="pd-price"><small>Now building</small><strong>Emmy Hustle</strong></p>
+                            <a href={gamesUrl} class="btn-white" rel="noopener">Visit Emmy Games</a>
+                        </div>
+                    </div>
+
+                    <a href={gamesUrl} class="pd-visual pd-visual--games" aria-label="Visit Emmy Games" rel="noopener">
+                        <img src={gamesImage} alt="Cartoon gamer with curly hair and glasses, playing on a tablet" width="477" height="523" loading="lazy" decoding="async">
+                        <span class="pd-chip" aria-hidden="true">Explore games <i class="ri-arrow-right-up-line"></i></span>
+                    </a>
+                </article>
             </div>
             <p class="pd-more">More products are on the way. Meanwhile, try our <a href="/tools/website-auditor">free tools</a>.</p>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-column"><h3><i class="ri-share-forward-box-line"></i> Ecosystem Hub</h3><ul>
-                <li><a href="/">Home</a></li><li><a href="/websites">Websites</a></li><li><a href="/products">Products</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/articles">Articles</a></li></ul></div>
-            <div class="footer-column"><h3><i class="ri-rocket-2-line"></i> Flagship Product</h3><ul>
-                <li><a href="/products/digital-business-card">Digital Business Card</a></li>
-                <li><a href="/products/digital-business-card#demo">Live Demos</a></li>
-                <li><a href="/products/digital-business-card#launch-package">Build Your Card</a></li>
-                <li><a href="/payment" rel="nofollow">Payment <i class="ri-verified-badge-fill"></i></a></li></ul></div>
-            <div class="footer-column"><h3><i class="ri-tools-line"></i> Technical Tools</h3><ul>
-                {tools.map((t) => <li><a href={`/tools/${t.s}`}>{t.n}</a></li>)}</ul></div>
-            <div class="footer-column"><h3><i class="ri-team-line"></i> Partnership</h3><ul>
-                <li><a href="/partnership">Partnership Program</a></li><li><a href="/partnership/affiliate">Affiliate Portal</a></li><li><a href="/partnership/policy">Partner Policy</a></li></ul></div>
-        </div>
-        <div class="footer-bottom">
-            <div class="footer-legal">
-                <SocialLinks />
-                <p>&copy; <span class="year"></span> Emmy STACK01. All Rights Reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <Footer />
 
 <script is:inline>
 document.addEventListener("DOMContentLoaded", () => {
@@ -300,24 +324,62 @@ document.addEventListener("DOMContentLoaded", () => {
   // Fine pointers only: tilt the phone with the mouse, and let a "View product" chip follow the pointer over the image.
   const fine = matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches;
   if (fine && innerWidth >= 1024) {
-    const phone = $("#phone");
+    // The tilt is set on the stage, so both hero devices (phone and games screen) follow the mouse.
+    const stage = $("#stage");
     addEventListener("mousemove", (e) => {
-      phone.style.setProperty("--ry", `${(e.clientX / innerWidth - .5) * 22}deg`);
-      phone.style.setProperty("--rx", `${-(e.clientY / innerHeight - .5) * 22}deg`);
+      stage.style.setProperty("--ry", `${(e.clientX / innerWidth - .5) * 22}deg`);
+      stage.style.setProperty("--rx", `${-(e.clientY / innerHeight - .5) * 22}deg`);
     }, { passive: true });
 
-    const vis = $("#visual"), img = $("img", vis), chip = $(".pd-chip", vis);
-    vis.addEventListener("mousemove", (e) => {
-      const r = vis.getBoundingClientRect();
-      vis.style.setProperty("--x", `${e.clientX - r.left + 14}px`);
-      vis.style.setProperty("--y", `${e.clientY - r.top + 14}px`);
-      img.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - .5) * 16}deg`);
-      img.style.setProperty("--rx", `${-((e.clientY - r.top) / r.height - .5) * 16}deg`);
-      vis.classList.add("following");
+    $$(".pd-visual").forEach((vis) => {
+      const img = $("img", vis);
+      vis.addEventListener("mousemove", (e) => {
+        const r = vis.getBoundingClientRect();
+        vis.style.setProperty("--x", `${e.clientX - r.left + 14}px`);
+        vis.style.setProperty("--y", `${e.clientY - r.top + 14}px`);
+        img.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - .5) * 16}deg`);
+        img.style.setProperty("--rx", `${-((e.clientY - r.top) / r.height - .5) * 16}deg`);
+        vis.classList.add("following");
+      });
+      vis.addEventListener("mouseleave", () => { vis.classList.remove("following"); img.style.setProperty("--ry", "0deg"); img.style.setProperty("--rx", "0deg"); });
     });
-    vis.addEventListener("mouseleave", () => { vis.classList.remove("following"); img.style.setProperty("--ry", "0deg"); img.style.setProperty("--rx", "0deg"); });
   }
-  if (matchMedia("(prefers-reduced-motion:reduce)").matches) { const v = $(".pd-phone video"); if (v) { v.removeAttribute("autoplay"); v.pause(); } }
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const video = $(".pd-phone video");
+  if (reduce && video) { video.removeAttribute("autoplay"); video.pause(); }
+
+  // Hero previews take turns, one after the other, continuously: business card phone, then Emmy Games, then back.
+  // The dots switch by hand. Reduced motion: no automatic turns, the dots still work.
+  const slides = $$(".pd-slide"), dots = $$(".pd-dot"), dotWrap = $(".pd-dots"), rotor = $(".pd-rotor");
+  if (slides.length > 1 && dots.length === slides.length) {
+    const SHOW_MS = [9000, 7000]; // how long each preview stays (card, games)
+    let cur = 0, timer = null, held = false;
+    dotWrap.hidden = false;
+    const show = (i) => {
+      cur = i;
+      slides.forEach((s, k) => {
+        const on = k === i;
+        s.classList.toggle("is-active", on); s.setAttribute("aria-hidden", String(!on));
+        const link = $("a", s); if (link) link.tabIndex = on ? 0 : -1;
+      });
+      dots.forEach((d, k) => { d.classList.toggle("is-active", k === i); d.setAttribute("aria-pressed", String(k === i)); });
+      if (video && !reduce) { if (i === 0) video.play().catch(() => {}); else video.pause(); }
+    };
+    const stop = () => { clearTimeout(timer); timer = null; };
+    const schedule = () => {
+      stop();
+      if (reduce || held || document.hidden) return;
+      timer = setTimeout(() => { show((cur + 1) % slides.length); schedule(); }, SHOW_MS[cur] || 8000);
+    };
+    dots.forEach((d, k) => d.addEventListener("click", () => { show(k); schedule(); }));
+    // Hold the current preview while someone is pointing at it or using the keyboard on it
+    rotor.addEventListener("mouseenter", () => { held = true; stop(); });
+    rotor.addEventListener("mouseleave", () => { held = false; schedule(); });
+    $(".pd-stage").addEventListener("focusin", () => { held = true; stop(); });
+    $(".pd-stage").addEventListener("focusout", () => { held = false; schedule(); });
+    document.addEventListener("visibilitychange", schedule);
+    schedule();
+  }
 
   // Animation: nothing is hidden in CSS, so the page stays visible if GSAP fails to load
   if (!window.gsap || !window.ScrollTrigger) return;

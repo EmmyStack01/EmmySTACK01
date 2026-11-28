@@ -2,6 +2,7 @@
 import Analytics from '@vercel/analytics/astro';
 export const prerender = true;
 import SocialLinks from "../../components/SocialLinks.astro";
+import Footer from "../../components/Footer.astro";
 // src/pages/tools/social-architect.astro — Styles: /style/index-style.css + /style/tool-social.css · Script: /script/tool-social.js
 const site = "https://emmystack01.com";
 const url = `${site}/tools/social-architect`;
@@ -142,11 +143,7 @@ const schema = {
         </nav>
         <a href="/pricing" class="cta project-btn">Start your project <i class="ri-arrow-right-line"></i></a>
         <div class="drawer-foot">
-            <div class="socials">
-                <a href="https://x.com/Emmy_STACK01" target="_blank" rel="noopener noreferrer" aria-label="Emmy STACK01 on X"><i class="ri-twitter-x-line"></i></a>
-                <a href="https://wa.me/2349076991076" target="_blank" rel="noopener noreferrer" aria-label="Emmy STACK01 on WhatsApp"><i class="ri-whatsapp-line"></i></a>
-                <a href="mailto:hello@emmystack01.com" aria-label="Email Emmy STACK01"><i class="ri-mail-line"></i></a>
-            </div>
+            <SocialLinks />
             <p>&copy; <span class="year"></span> Emmy STACK01. All rights reserved.</p>
         </div>
     </aside>
@@ -256,31 +253,7 @@ const schema = {
         </div>
     </main>
 
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-column"><h3><i class="ri-share-forward-box-line"></i> Ecosystem Hub</h3><ul>
-                <li><a href="/">Home</a></li><li><a href="/websites">Websites</a></li><li><a href="/products">Products</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/articles">Articles</a></li></ul></div>
-            <div class="footer-column"><h3><i class="ri-rocket-2-line"></i> Flagship Product</h3><ul>
-                <li><a href="/products/digital-business-card">Digital Business Card</a></li>
-                <li><a href="/products/digital-business-card#demo">Live Demos</a></li>
-                <li><a href="/products/digital-business-card#launch-package">Build Your Card</a></li>
-                <li><a href="/payment" rel="nofollow">Payment <i class="ri-verified-badge-fill"></i></a></li></ul></div>
-            <div class="footer-column"><h3><i class="ri-tools-line"></i> Technical Tools</h3><ul>
-                {tools.map((t) => <li><a href={`/tools/${t.s}`}>{t.n}</a></li>)}</ul></div>
-            <div class="footer-column"><h3><i class="ri-team-line"></i> Partnership</h3><ul>
-                <li><a href="/partnership">Partnership Program</a></li><li><a href="/partnership/affiliate">Affiliate Portal</a></li><li><a href="/partnership/policy">Partner Policy</a></li></ul></div>
-        </div>
-        <div class="footer-bottom">
-            <div class="footer-legal">
-                <div class="socials">
-                    <a href="https://x.com/Emmy_STACK01" target="_blank" rel="noopener noreferrer" aria-label="Emmy STACK01 on X"><i class="ri-twitter-x-line"></i></a>
-                    <a href="https://wa.me/2349076991076" target="_blank" rel="noopener noreferrer" aria-label="Emmy STACK01 on WhatsApp"><i class="ri-whatsapp-line"></i></a>
-                    <a href="mailto:hello@emmystack01.com" aria-label="Email Emmy STACK01"><i class="ri-mail-line"></i></a>
-                </div>
-                <p>&copy; <span class="year"></span> Emmy STACK01. All Rights Reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <Footer />
 
 <script is:inline>
 document.addEventListener("DOMContentLoaded", () => {

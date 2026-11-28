@@ -206,6 +206,38 @@ export default config({
       },
     }),
 
+    // The "Products" column in the footer on every page. Add, remove or drag to reorder.
+    // If the list is empty the footer falls back to the built-in default list (see src/lib/cms.ts).
+    footerProducts: singleton({
+      label: 'Footer: Products list',
+      path: 'src/content/footer-products',
+      schema: {
+        items: fields.array(
+          fields.object({
+            name: fields.text({
+              label: 'Product name',
+              description: 'The text shown in the footer, e.g. Digital Business Card.',
+              validation: { isRequired: true },
+            }),
+            link: fields.text({
+              label: 'Link',
+              description: 'A page on this site, e.g. /products/digital-business-card, or a full link on another site, e.g. https://game.emmystack01.com',
+              validation: {
+                isRequired: true,
+                pattern: { regex: /^(\/[^\s]*|https?:\/\/[^\s]+)$/, message: 'Start with / (a page on this site) or https:// (another site), with no spaces' },
+              },
+            }),
+          }),
+          {
+            label: 'Products',
+            description: 'Only list products that are launched and available. Drag to change the order.',
+            itemLabel: (props) => props.fields.name.value || 'New product',
+          }
+        ),
+        footerSpacer,
+      },
+    }),
+
     // Social and contact links used by the footer and the mobile menu on every page.
     // WhatsApp, X and email fall back to the current links if left blank. YouTube, LinkedIn and Instagram
     // stay hidden until a link is added.

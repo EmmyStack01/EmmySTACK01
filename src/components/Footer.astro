@@ -1,0 +1,29 @@
+---
+// The one site footer. Used by every page that has a footer.
+// The "Products" column comes from Keystatic (Footer: Products list). Tools come from src/data/site.ts. Other links are edited here.
+// It has no styles of its own: the look comes from /style/index-style.css, which every page loads.
+// The year in the copyright line is filled in by each page's year script (/script/year.js or its inline copy).
+import SocialLinks from "./SocialLinks.astro";
+import { tools } from "../data/site";
+import { getFooterProducts } from "../lib/cms";
+const products = await getFooterProducts();
+---
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column"><h3><i class="ri-share-forward-box-line"></i> Ecosystem Hub</h3><ul>
+            <li><a href="/">Home</a></li><li><a href="/websites">Websites</a></li><li><a href="/products">Products</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/articles">Articles</a></li>
+            <li><a href="/payment" rel="nofollow">Payment <i class="ri-verified-badge-fill"></i></a></li></ul></div>
+        <div class="footer-column"><h3><i class="ri-rocket-2-line"></i> Products</h3><ul>
+            {products.map((p) => <li><a href={p.href} {...(p.external ? { rel: "noopener" } : {})}>{p.name}</a></li>)}</ul></div>
+        <div class="footer-column"><h3><i class="ri-tools-line"></i> Technical Tools</h3><ul>
+            {tools.map((t) => <li><a href={`/tools/${t.s}`}>{t.n}</a></li>)}</ul></div>
+        <div class="footer-column"><h3><i class="ri-team-line"></i> Partnership</h3><ul>
+            <li><a href="/partnership">Partnership Program</a></li><li><a href="/partnership/affiliate">Affiliate Portal</a></li><li><a href="/partnership/policy">Partner Policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-legal">
+            <SocialLinks />
+            <p>&copy; <span class="year"></span> Emmy STACK01. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>

@@ -44,6 +44,42 @@ export async function getSiteLinks(): Promise<SiteLink[]> {
 }
 
 /* ------------------------------------------------------------------ */
+/* Footer "Products" column (singleton: footerProducts)                */
+/* ------------------------------------------------------------------ */
+export type FooterProduct = { name: string; href: string; external: boolean };
+
+// Used when the CMS entry is missing, unreadable or empty, so the footer column is never blank.
+const FOOTER_PRODUCT_DEFAULTS: FooterProduct[] = [
+  { name: "Digital Business Card", href: "/products/digital-business-card", external: false },
+  { name: "Emmy Games", href: "https://game.emmystack01.com", external: true },
+];
+
+const OWN_HOSTS = new Set(["emmystack01.com", "www.emmystack01.com"]);
+
+export async function getFooterProducts(): Promise<FooterProduct[]> {
+  let s: any = null;
+  try {
+    s = await keystaticReader.singletons.footerProducts.read();
+  } catch (e) {
+    console.warn("[cms] Could not read the footerProducts singleton, using the default footer products.", e);
+  }
+  const items: FooterProduct[] = [];
+  for (const it of s?.items ?? []) {
+    const name = clean(it?.name);
+    const raw = clean(it?.link);
+    if (!name || !raw) continue;
+    if (raw.startsWith("/")) { items.push({ name, href: raw, external: false }); continue; }
+    const href = web(raw);
+    if (!href) continue;
+    // A full link to this same site is treated as an internal link; anything else opens as an external link.
+    let host = "";
+    try { host = new URL(href).hostname; } catch { /* ignore */ }
+    items.push({ name, href, external: !OWN_HOSTS.has(host) });
+  }
+  return items.length ? items : FOOTER_PRODUCT_DEFAULTS;
+}
+
+/* ------------------------------------------------------------------ */
 /* Recent projects on /websites (collection: projects, singleton: recentProjectsSection) */
 /* ------------------------------------------------------------------ */
 export type RecentProject = {

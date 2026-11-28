@@ -2,6 +2,7 @@
 import Analytics from '@vercel/analytics/astro';
 export const prerender = true;
 import SocialLinks from "../../components/SocialLinks.astro";
+import Footer from "../../components/Footer.astro";
 
 // Emmy STACK01 — Digital Business Card product page (/products/digital-business-card).
 // Styles: /style/index-style.css + /style/digital-business-card-style.css
@@ -322,27 +323,7 @@ const schema = {
         </div>
     </aside>
 
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-column"><h3><i class="ri-share-forward-box-line"></i> Ecosystem Hub</h3><ul>
-                <li><a href="/">Home</a></li><li><a href="/websites">Websites</a></li><li><a href="/products">Products</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/articles">Articles</a></li></ul></div>
-            <div class="footer-column"><h3><i class="ri-rocket-2-line"></i> Flagship Product</h3><ul>
-                <li><a href="/products/digital-business-card">Digital Business Card</a></li>
-                <li><a href="/products/digital-business-card#demo">Live Demos</a></li>
-                <li><a href="/products/digital-business-card#launch-package">Build Your Card</a></li>
-                <li><a href="/payment" rel="nofollow">Payment <i class="ri-verified-badge-fill"></i></a></li></ul></div>
-            <div class="footer-column"><h3><i class="ri-tools-line"></i> Technical Tools</h3><ul>
-                {tools.map((t) => <li><a href={`/tools/${t.s}`}>{t.n}</a></li>)}</ul></div>
-            <div class="footer-column"><h3><i class="ri-team-line"></i> Partnership</h3><ul>
-                <li><a href="/partnership">Partnership Program</a></li><li><a href="/partnership/affiliate">Affiliate Portal</a></li><li><a href="/partnership/policy">Partner Policy</a></li></ul></div>
-        </div>
-        <div class="footer-bottom">
-            <div class="footer-legal">
-                <SocialLinks />
-                <p>&copy; <span class="year"></span> Emmy STACK01. All Rights Reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <Footer />
 
     <script is:inline define:vars={{ price }}>
     (() => {
