@@ -33,12 +33,12 @@ html.bd-lock, html.bd-lock body { overflow: hidden; }
 .ch-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: clamp(1.5rem, 4vw, 2.25rem); width: 100%; }
 .ch-actions > * { flex: 1 1 12.5rem; max-width: 18rem; }
 .btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .85rem 1.6rem; border: 2px solid color-mix(in srgb, var(--text-main) 40%, transparent); border-radius: 999px; font-size: var(--fs-btn); font-weight: 700; letter-spacing: .01em; text-transform: uppercase; color: var(--text-main); text-align: center; transition: background .2s, border-color .2s, transform .2s; }
-.btn-ghost:hover { background: color-mix(in srgb, var(--text-main) 10%, transparent); border-color: var(--accent-color); transform: translateY(-2px); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--text-main) 10%, transparent); border-color: var(--accent-color); }
 .ch-hero :focus-visible, .dm :focus-visible, .pk-dark :focus-visible { outline-color: var(--accent-color); }
 
 /* Phone mock-up */
 .ch-stage { display: grid; place-items: center; perspective: 1000px; }
-.ch-float { animation: ch-float 6s ease-in-out infinite; }
+.ch-float { will-change: transform; animation: ch-float 6s ease-in-out infinite; }
 @keyframes ch-float { 50% { transform: translateY(14px) rotateY(4deg) rotateX(1.5deg); } }
 .ch-phone { --bar: 1.9rem; position: relative; width: clamp(13.5rem, 62vw, 17.5rem); aspect-ratio: 280 / 580; overflow: hidden; border: 7px solid #000; border-radius: 2.4rem; background: linear-gradient(160deg, var(--secondary-color), var(--b-dark)); outline: 2px solid color-mix(in srgb, var(--accent-color) 30%, transparent);
   box-shadow: 0 0 80px color-mix(in srgb, var(--secondary-color) 55%, transparent), 0 30px 60px rgba(0,0,0,.7); transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .5s cubic-bezier(.22,1,.36,1); }
@@ -60,7 +60,7 @@ html.bd-lock, html.bd-lock body { overflow: hidden; }
 .pk-head-row h3 { font-family: var(--font-display); font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem); font-weight: 700; line-height: 1; letter-spacing: -.01em; text-transform: uppercase; }
 .pk-feats { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .pk-feat { display: flex; align-items: center; gap: .9rem; padding: .75rem 1rem; border: 1px solid color-mix(in srgb, var(--text-main) 8%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--text-main) 4%, transparent); transition: background .25s, border-color .25s, transform .25s; }
-.pk-feat:hover { background: color-mix(in srgb, var(--primary-color) 16%, transparent); border-color: color-mix(in srgb, var(--accent-color) 35%, transparent); transform: translateX(4px); }
+.pk-feat:hover { background: color-mix(in srgb, var(--primary-color) 16%, transparent); border-color: color-mix(in srgb, var(--accent-color) 35%, transparent); }
 .pk-feat .ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #000; color: var(--accent-color); font-size: 1.3rem; }
 .pk-feat strong { display: block; font-size: var(--fs-body); font-weight: 700; line-height: 1.25; }
 .pk-feat span span { display: block; margin-top: .1rem; font-size: var(--fs-small); color: var(--text-muted); }
@@ -69,7 +69,6 @@ html.bd-lock, html.bd-lock body { overflow: hidden; }
 .pk-label::before { content: "//"; color: var(--accent-color); }
 .pk-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
 .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: .5rem 1.1rem; border-radius: 14px; font-size: var(--fs-small); font-weight: 800; letter-spacing: -.01em; transition: transform .25s; }
-.pill:hover { transform: translateY(-3px); }
 .pill.kit { background: #00ff84; color: #04130f; text-transform: uppercase; letter-spacing: .08em; box-shadow: 0 0 20px rgba(0,255,132,.3); }
 .pill.beehiiv { background: #ffd84d; color: #111; text-transform: lowercase; box-shadow: 0 0 20px rgba(255,216,77,.3); }
 .pill.substack { background: #ff6719; color: #fff; font-family: Georgia, serif; box-shadow: 0 0 20px rgba(255,103,25,.3); }
@@ -157,11 +156,36 @@ html.bd-lock, html.bd-lock body { overflow: hidden; }
 .dm-pick img { flex: 1 1 auto; min-height: 0; width: 100%; border-radius: 10px; background: #111; object-fit: cover; object-position: top; display: block; }
 .dm-name { padding: 0 .2rem; font-size: var(--fs-body); font-weight: 800; }
 .dm-go { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; border-radius: 10px; background: #fff; color: #000; font-size: var(--fs-small); font-weight: 800; text-align: center; transition: background .25s, transform .2s; }
-.dm-go:hover { background: var(--c, var(--accent-color)); transform: scale(1.02); }
+.dm-go:hover { background: var(--c, var(--accent-color)); }
 .dm-nav { display: flex; justify-content: center; gap: 1rem; }
 .dm-nav button { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid color-mix(in srgb, #fff 28%, transparent); border-radius: 50%; background: none; color: #fff; font-size: 2rem; cursor: pointer; transition: background .2s, border-color .2s; }
 .dm-nav button:hover { background: color-mix(in srgb, #fff 12%, transparent); border-color: var(--accent-color); }
 .dm-nav button:active { transform: scale(.94); }
+
+/* ---------- Smooth scrolling ---------- */
+/* Nothing in the hero animates while it is off screen (the script adds .is-offscreen) */
+.ch-hero.is-offscreen *, .ch-hero.is-offscreen *::before, .ch-hero.is-offscreen *::after { animation-play-state: paused !important; }
+/* Tap feedback without the grey flash or delay on touch screens */
+.dm-pick, .bd-chip, .dm-nav button, .bd-close, .cta, .hero-cta, .btn-ghost, .dm-go, .bd-fab { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* Hover lifts only where there is a real hover (on touch they would stay stuck after a tap) */
+@media (hover: hover) {
+  .btn-ghost:hover { transform: translateY(-2px); }
+  .pk-feat:hover { transform: translateX(4px); }
+  .pill:hover { transform: translateY(-3px); }
+  .dm-go:hover { transform: scale(1.02); }
+}
+/* Phones and touch screens: no 3D tilt, a lighter glow and a simple float, lighter card shadows, no blur behind the drawer */
+@keyframes ch-float-lite { 50% { transform: translateY(10px); } }
+@media (hover: none), (max-width: 899px) {
+  .ch-stage { perspective: none; }
+  .ch-float { animation-name: ch-float-lite; }
+  .ch-phone { transform: none; transition: none;
+    box-shadow: 0 0 36px color-mix(in srgb, var(--secondary-color) 55%, transparent), 0 16px 32px rgba(0,0,0,.55); }
+  .pk-dark { box-shadow: 0 12px 24px color-mix(in srgb, var(--b-dark) 22%, transparent); }
+  .dm-card { box-shadow: 0 6px 14px rgba(0,0,0,.25); transition: transform .5s cubic-bezier(.25,1,.5,1); }
+  .dm-card.active { box-shadow: 0 14px 28px rgba(0,0,0,.4); }
+  .bd-overlay { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5, 8, 18, .82); }
+}
 
 /* ---------- Responsive ---------- */
 @media (min-width: 768px) {
@@ -183,6 +207,6 @@ html.bd-lock, html.bd-lock body { overflow: hidden; }
   .bd-badge { left: auto; right: -6px; top: -6px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ch-float { animation: none; }
+  .ch-float, .ch-hero * { animation: none; }
   .ch-phone, .dm-card { transition-duration: .01ms; }
 }

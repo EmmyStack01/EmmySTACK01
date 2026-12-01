@@ -422,7 +422,17 @@ const schema = {
           phone.style.setProperty("--rx", `${-(e.clientY / innerHeight - .5) * 22}deg`);
         }, { passive: true });
       }
-      if (matchMedia("(prefers-reduced-motion:reduce)").matches) { const v = $("video", phone); if (v) { v.removeAttribute("autoplay"); v.pause(); } }
+      const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      if (calm) { const v = $("video", phone); if (v) { v.removeAttribute("autoplay"); v.pause(); } }
+
+      // Smooth scrolling: pause the phone video and the hero animations while the hero is off screen or the tab is hidden.
+      const hero = $(".ch-hero"), vid = $("video", phone);
+      let heroIn = true;
+      const syncVideo = () => { if (!vid || calm) return; if (heroIn && !document.hidden) vid.play().catch(() => {}); else vid.pause(); };
+      if (hero && "IntersectionObserver" in window) {
+        new IntersectionObserver(([en]) => { heroIn = en.isIntersecting; hero.classList.toggle("is-offscreen", !heroIn); syncVideo(); }).observe(hero);
+      }
+      document.addEventListener("visibilitychange", syncVideo);
 
       // Entrance animations (GSAP optional: nothing is hidden in CSS, so the page works without it).
       addEventListener("DOMContentLoaded", () => {
@@ -431,7 +441,7 @@ const schema = {
         gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
           gsap.from(".ch-copy > *", { y: 28, opacity: 0, duration: .9, ease: "power3.out", stagger: .12, clearProps: "all" });
           gsap.from(".ch-stage", { scale: .85, opacity: 0, duration: 1.1, ease: "power3.out", delay: .2, clearProps: "all" });
-          gsap.utils.toArray(".reveal").forEach((el) => gsap.from(el, { scrollTrigger: { trigger: el, start: "top 90%" }, y: 50, opacity: 0, duration: 1, ease: "power3.out", clearProps: "all" }));
+          gsap.utils.toArray(".reveal").forEach((el) => gsap.from(el, { scrollTrigger: { trigger: el, start: "top 90%", once: true }, y: 50, opacity: 0, duration: 1, ease: "power3.out", clearProps: "all" }));
         });
       });
     })();
