@@ -195,13 +195,13 @@ const schema = {
                 <div class="pd-rotor">
                     <div class="pd-slide is-active" data-slide="card">
                         <div class="pd-float">
-                            <div class="pd-phone" id="phone">
+                            <a class="pd-phone" id="phone" href="/products/digital-business-card" aria-label="View the Digital Business Card">
                                 <div class="pd-bar" aria-hidden="true"></div>
                                 <video autoplay muted loop playsinline preload="metadata" aria-label="Preview of a digital business card website scrolling on a phone">
                                     <source src="/asset/digital-business-card.webm" type="video/webm">
                                 </video>
                                 <div class="pd-glare" aria-hidden="true"></div>
-                            </div>
+                            </a>
                         </div>
                     </div>
                     <div class="pd-slide" data-slide="games" aria-hidden="true">
@@ -349,11 +349,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if (reduce && video) { video.removeAttribute("autoplay"); video.pause(); }
 
   // Hero previews take turns, one after the other, continuously: business card phone, then Emmy Games, then back.
-  // The dots switch by hand. Reduced motion: no automatic turns, the dots still work.
-  const slides = $$(".pd-slide"), dots = $$(".pd-dot"), dotWrap = $(".pd-dots"), rotor = $(".pd-rotor");
+  // The dots (or a swipe) switch by hand. Reduced motion: no automatic turns, the dots still work.
+  // Built to stay smooth while scrolling: it never swaps mid-scroll or mid-touch, and everything pauses when the hero is off screen.
+  const slides = $$(".pd-slide"), dots = $$(".pd-dot"), dotWrap = $(".pd-dots"), rotor = $(".pd-rotor"), hero = $(".pd-hero");
   if (slides.length > 1 && dots.length === slides.length) {
     const SHOW_MS = [9000, 7000]; // how long each preview stays (card, games)
-    let cur = 0, timer = null, held = false;
+    let cur = 0, timer = null, held = false, touching = false, inView = true, lastScroll = 0;
     dotWrap.hidden = false;
     const show = (i) => {
       cur = i;
@@ -363,21 +364,53 @@ document.addEventListener("DOMContentLoaded", () => {
         const link = $("a", s); if (link) link.tabIndex = on ? 0 : -1;
       });
       dots.forEach((d, k) => { d.classList.toggle("is-active", k === i); d.setAttribute("aria-pressed", String(k === i)); });
-      if (video && !reduce) { if (i === 0) video.play().catch(() => {}); else video.pause(); }
+      if (video && !reduce) { if (i === 0 && inView) video.play().catch(() => {}); else video.pause(); }
     };
     const stop = () => { clearTimeout(timer); timer = null; };
-    const schedule = () => {
+    const schedule = (ms) => {
       stop();
-      if (reduce || held || document.hidden) return;
-      timer = setTimeout(() => { show((cur + 1) % slides.length); schedule(); }, SHOW_MS[cur] || 8000);
+      if (reduce || held || document.hidden || !inView) return;
+      timer = setTimeout(() => {
+        // Someone is scrolling or touching right now: wait, then try again, so the swap never lands mid-gesture
+        if (touching || performance.now() - lastScroll < 1000) { schedule(1000); return; }
+        show((cur + 1) % slides.length); schedule();
+      }, ms ?? SHOW_MS[cur] ?? 8000);
     };
     dots.forEach((d, k) => d.addEventListener("click", () => { show(k); schedule(); }));
-    // Hold the current preview while someone is pointing at it or using the keyboard on it
-    rotor.addEventListener("mouseenter", () => { held = true; stop(); });
-    rotor.addEventListener("mouseleave", () => { held = false; schedule(); });
-    $(".pd-stage").addEventListener("focusin", () => { held = true; stop(); });
+
+    addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true });
+
+    // Mouse: hold the current preview while the pointer is on it (not on touch screens, where "hover" would stick after a tap)
+    if (matchMedia("(hover:hover)").matches) {
+      rotor.addEventListener("mouseenter", () => { held = true; stop(); });
+      rotor.addEventListener("mouseleave", () => { held = false; schedule(); });
+    }
+    // Keyboard: hold while keyboard focus is inside (a tap on a dot must not freeze the rotation)
+    $(".pd-stage").addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) { held = true; stop(); } });
     $(".pd-stage").addEventListener("focusout", () => { held = false; schedule(); });
-    document.addEventListener("visibilitychange", schedule);
+
+    // Touch: swipe left or right to change the preview; vertical scrolling is never blocked
+    let tx = 0, ty = 0;
+    rotor.addEventListener("touchstart", (e) => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; touching = true; }, { passive: true });
+    rotor.addEventListener("touchend", (e) => {
+      touching = false;
+      const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) show((cur + (dx < 0 ? 1 : slides.length - 1)) % slides.length);
+      schedule();
+    }, { passive: true });
+    rotor.addEventListener("touchcancel", () => { touching = false; }, { passive: true });
+
+    document.addEventListener("visibilitychange", () => schedule());
+
+    // Off screen: pause the rotation, the video and every hero animation (the CSS class does the animations)
+    if (hero && "IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => {
+        inView = e.isIntersecting;
+        hero.classList.toggle("is-offscreen", !inView);
+        if (video && !reduce) { if (!inView) video.pause(); else if (cur === 0) video.play().catch(() => {}); }
+        schedule();
+      }).observe(hero);
+    }
     schedule();
   }
 

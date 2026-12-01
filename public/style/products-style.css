@@ -39,10 +39,10 @@
 .pd-dot { position: relative; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
 .pd-dot::before { content: ""; position: absolute; inset: 9px; border-radius: 999px; background: color-mix(in srgb, var(--text-main) 35%, transparent); transition: inset .3s, background .3s; }
 .pd-dot.is-active::before { inset: 9px -4px; background: var(--accent-color); }
-.pd-float { animation: pd-float 6s ease-in-out infinite; }
+.pd-float { will-change: transform; animation: pd-float 6s ease-in-out infinite; }
 .pd-float--b { animation-delay: -3s; }
 @keyframes pd-float { 50% { transform: translateY(14px) rotateY(4deg) rotateX(1.5deg); } }
-.pd-phone { --bar: 1.9rem; position: relative; width: clamp(13.5rem, 62vw, 17.5rem); aspect-ratio: 280 / 580; overflow: hidden; border: 7px solid #000; border-radius: 2.4rem; background: linear-gradient(160deg, var(--secondary-color), var(--b-dark)); outline: 2px solid color-mix(in srgb, var(--accent-color) 30%, transparent);
+.pd-phone { --bar: 1.9rem; display: block; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; position: relative; width: clamp(13.5rem, 62vw, 17.5rem); aspect-ratio: 280 / 580; overflow: hidden; border: 7px solid #000; border-radius: 2.4rem; background: linear-gradient(160deg, var(--secondary-color), var(--b-dark)); outline: 2px solid color-mix(in srgb, var(--accent-color) 30%, transparent);
   box-shadow: 0 0 80px color-mix(in srgb, var(--secondary-color) 55%, transparent), 0 30px 60px rgba(0,0,0,.7); transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .5s cubic-bezier(.22,1,.36,1); }
 .pd-bar { position: absolute; inset: 0 0 auto 0; z-index: 2; height: var(--bar); display: grid; place-items: center; background: var(--white); }
 .pd-bar::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #000; border: 3px solid #dfe3ea; }
@@ -51,14 +51,14 @@
 
 /* Games screen: a small copy of the Emmy Games home page (light sky, clouds, striped floor, coins).
    Sizes use cqw (1cqw = 1% of the screen width) so everything scales with the device. */
-.pd-console { position: relative; display: block; width: clamp(18rem, 86vw, 27rem); aspect-ratio: 16 / 10; overflow: hidden; container-type: inline-size; border: 7px solid #000; border-radius: 1.6rem; background: linear-gradient(180deg, #bfe8ff, #eaf8ff);
+.pd-console { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; position: relative; display: block; width: clamp(18rem, 86vw, 27rem); aspect-ratio: 16 / 10; overflow: hidden; container-type: inline-size; border: 7px solid #000; border-radius: 1.6rem; background: linear-gradient(180deg, #bfe8ff, #eaf8ff);
   outline: 2px solid color-mix(in srgb, var(--accent-color) 30%, transparent);
   box-shadow: 0 0 80px color-mix(in srgb, var(--accent-color) 40%, transparent), 0 30px 60px rgba(0,0,0,.7); transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .5s cubic-bezier(.22,1,.36,1); color: var(--secondary-color); }
 .pd-sky { position: absolute; inset: 0; overflow: hidden; }
-.pd-sky::before, .pd-sky::after { content: ""; position: absolute; left: -30cqw; width: 26cqw; height: 8cqw; border-radius: 99px; background: #fff; box-shadow: 7cqw -3cqw 0 1.4cqw #fff, 15cqw 0 0 0 #fff; opacity: .95; animation: pd-drift 24s linear infinite; }
+.pd-sky::before, .pd-sky::after { content: ""; position: absolute; left: 0; width: 26cqw; height: 8cqw; border-radius: 99px; background: #fff; box-shadow: 7cqw -3cqw 0 1.4cqw #fff, 15cqw 0 0 0 #fff; opacity: .95; transform: translateX(-30cqw); will-change: transform; animation: pd-drift 24s linear infinite; }
 .pd-sky::before { top: 14%; }
-.pd-sky::after { top: 44%; transform: scale(.7); animation-duration: 36s; animation-delay: -14s; }
-@keyframes pd-drift { to { left: 110cqw; } }
+.pd-sky::after { top: 44%; scale: .7; animation-duration: 36s; animation-delay: -14s; }
+@keyframes pd-drift { to { transform: translateX(110cqw); } }
 .pd-g-hud { position: absolute; z-index: 3; left: 6cqw; top: 6cqw; display: inline-flex; align-items: center; gap: 1.2cqw; padding: .9cqw 2.4cqw; border: .7cqw solid var(--secondary-color); border-radius: 2cqw; background: #fff; box-shadow: .9cqw .9cqw 0 var(--secondary-color);
   font-family: var(--font-display); font-size: 3.2cqw; font-weight: 700; letter-spacing: .12em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
 .pd-g-hud i { color: var(--primary-color); }
@@ -67,8 +67,8 @@
 .pd-g-title b:last-child { font-size: 11.5cqw; color: var(--secondary-color); }
 .pd-g-load { position: absolute; z-index: 3; left: 6cqw; bottom: 8.5cqw; width: 38cqw; display: grid; gap: 1cqw; font-family: var(--font-display); font-size: 2.5cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 .pd-g-bar { display: block; height: 4.4cqw; padding: .7cqw; border: .7cqw solid var(--secondary-color); border-radius: 1.8cqw; background: #fff; }
-.pd-g-bar i { display: block; height: 100%; width: 40%; border-radius: .7cqw; background: repeating-linear-gradient(135deg, var(--accent-color) 0 2cqw, var(--primary-color) 2cqw 4cqw); animation: pd-load 2.4s ease-in-out infinite alternate; }
-@keyframes pd-load { from { width: 25%; } to { width: 85%; } }
+.pd-g-bar i { display: block; height: 100%; width: 100%; border-radius: .7cqw; transform-origin: left center; will-change: transform; background: repeating-linear-gradient(135deg, var(--accent-color) 0 2cqw, var(--primary-color) 2cqw 4cqw); animation: pd-load 2.4s ease-in-out infinite alternate; }
+@keyframes pd-load { from { transform: scaleX(.25); } to { transform: scaleX(.9); } }
 .pd-g-floor { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 5cqw; border-top: 1cqw solid var(--secondary-color); background: repeating-linear-gradient(90deg, var(--primary-color) 0 9cqw, var(--secondary-color) 9cqw 18cqw); }
 .pd-g-player { position: absolute; z-index: 2; right: 3cqw; bottom: 4cqw; width: 44cqw; height: auto; filter: drop-shadow(0 1.5cqw 1.5cqw rgba(11,16,32,.3)); animation: pd-bob 3s ease-in-out infinite; }
 @keyframes pd-bob { 50% { transform: translateY(-2cqw); } }
@@ -77,6 +77,11 @@
 .pd-g-coin.g1 { left: 46cqw; top: 7cqw; }
 .pd-g-coin.g2 { right: 6cqw; top: 14cqw; width: 4.6cqw; animation-delay: -1s; }
 .pd-console .pd-glare { z-index: 5; }
+.pd-g-player { pointer-events: none; -webkit-user-drag: none; }
+
+/* Keep the hero cheap to draw: nothing animates while its preview is hidden or the hero is off screen */
+.pd-slide:not(.is-active), .pd-slide:not(.is-active) *, .pd-slide:not(.is-active) *::before, .pd-slide:not(.is-active) *::after,
+.pd-hero.is-offscreen *, .pd-hero.is-offscreen *::before, .pd-hero.is-offscreen *::after { animation-play-state: paused !important; }
 
 /* ---------- Products ---------- */
 .pd-products { scroll-margin-top: 4.5rem; }
@@ -107,6 +112,14 @@
 .pd-more { margin-top: clamp(1.5rem, 4vw, 2.5rem); text-align: center; color: var(--ink-soft); font-weight: 600; }
 .pd-more a { color: var(--primary-color); text-decoration: underline; text-underline-offset: 3px; }
 
+/* Phones and touch screens: no 3D tilt, a lighter glow and a simple float, so scrolling past the hero stays smooth */
+@keyframes pd-float-lite { 50% { transform: translateY(10px); } }
+@media (hover: none), (max-width: 899px) {
+  .pd-stage { perspective: none; }
+  .pd-float { animation-name: pd-float-lite; }
+  .pd-phone, .pd-console { transform: none; transition: none;
+    box-shadow: 0 0 36px color-mix(in srgb, var(--secondary-color) 55%, transparent), 0 16px 32px rgba(0,0,0,.55); }
+}
 @media (min-width: 860px) {
   .pd-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .pd-card--flip .pd-visual { order: -1; }
