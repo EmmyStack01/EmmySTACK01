@@ -51,8 +51,10 @@
 .au-wrap { max-width: var(--max); margin: 0 auto; padding: clamp(1.5rem, 5vw, 3rem) var(--pad); }
 .au-scan { position: relative; overflow: hidden; display: grid; place-items: center; min-height: 14rem; padding: 2rem 1.25rem; border-radius: 26px; text-align: center; color: var(--text-main);
   background: radial-gradient(520px 260px at 90% 0%, color-mix(in srgb, var(--accent-color) 18%, transparent), transparent 70%), var(--b-dark); }
-.au-scan-line { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--accent-color), transparent); box-shadow: 0 0 18px var(--accent-color); animation: au-scan 1.8s ease-in-out infinite alternate; }
-@keyframes au-scan { to { top: calc(100% - 3px); } }
+/* Full-height layer whose bottom edge is the scan line; it moves with transform only (no layout work each frame) */
+.au-scan-line { position: absolute; left: 0; right: 0; top: 0; height: 100%; pointer-events: none; transform: translateY(calc(-100% + 3px)); animation: au-scan 1.8s ease-in-out infinite alternate; will-change: transform; }
+.au-scan-line::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--accent-color), transparent); box-shadow: 0 0 18px var(--accent-color); }
+@keyframes au-scan { to { transform: translateY(0); } }
 .au-status { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: clamp(.8rem, .75rem + .3vw, 1rem); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-color); }
 .au-scan small { display: block; margin-top: .8rem; font-size: var(--fs-small); color: var(--text-muted); }
 
@@ -122,4 +124,4 @@
   .au-steps .au-info { padding: 4.4rem 1.3rem 1.3rem; }
   .au-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
-@media (prefers-reduced-motion: reduce) { .au-scan-line { animation: none; top: 50%; } }
+@media (prefers-reduced-motion: reduce) { .au-scan-line { animation: none; transform: translateY(calc(-50% + 1.5px)); } }

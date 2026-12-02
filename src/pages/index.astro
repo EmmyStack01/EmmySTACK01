@@ -361,6 +361,15 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (drawer.classList.contains("open")) setDrawer(false);
   });
 
+  // Smooth scrolling: the product video and the ticker only run while they are on screen
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const video = $(".product video"), ticker = $(".ticker");
+  if (video && calm) { video.removeAttribute("autoplay"); video.pause(); }
+  if ("IntersectionObserver" in window) {
+    if (video && !calm) new IntersectionObserver(([en]) => { if (en.isIntersecting) video.play().catch(() => {}); else video.pause(); }).observe(video);
+    if (ticker) new IntersectionObserver(([en]) => ticker.classList.toggle("is-off", !en.isIntersecting)).observe(ticker);
+  }
+
   // Animation: nothing is hidden in CSS, so the page stays visible if GSAP fails to load
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
@@ -375,8 +384,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
     gsap.to(".process-arrow", { x: 5, repeat: -1, yoyo: true, duration: 0.8, ease: "sine.inOut" });
   });
-  // Stacked cards: each card eases back a little as the next one slides over it
-  gsap.matchMedia().add("(prefers-reduced-motion: no-preference) and (min-height: 641px)", () => {
+  // Stacked cards: each card eases back a little as the next one slides over it.
+  // Mouse screens only: on a phone this scroll-linked scaling made scrolling stutter, so the cards simply stack there.
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference) and (min-height: 641px) and (hover: hover) and (min-width: 900px)", () => {
     const cards = $$(".stack-card");
     cards.forEach((card, i) => {
       const next = cards[i + 1];

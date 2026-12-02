@@ -152,6 +152,7 @@ p { text-wrap: pretty; }
 .tick-set li { white-space: nowrap; font-family: var(--font-body); font-size: clamp(.85rem, .75rem + .4vw, 1.05rem); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
 .tick-set .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-color); }
 @keyframes tick { to { transform: translateX(-50%); } }
+.ticker.is-off .ticker-track { animation-play-state: paused; } /* set by the page script while the ticker is off screen */
 
 /* ---------- Sections ---------- */
 .section { max-width: var(--max); margin: 0 auto; padding: clamp(3rem, 7vw, 5.5rem) var(--pad); }
@@ -363,6 +364,12 @@ p { text-wrap: pretty; }
 @media (max-height: 640px) {
   .stack-card { position: static; }
 }
+/* Phones and tablets: lighter shadows on the stacked cards and no blur behind the modal, so scrolling and opening stay smooth */
+@media (max-width: 899px) {
+  .stack-card { box-shadow: 0 -8px 18px rgba(0, 0, 0, .25), 0 12px 24px rgba(0, 0, 0, .28); }
+  .modal-overlay { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--b-dark) 82%, transparent); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .ticker { overflow-x: auto; }

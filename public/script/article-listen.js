@@ -133,7 +133,8 @@
 
     // 3. Play from paragraph i. "gen" makes sure late events from a cancelled sentence are ignored.
     let idx = 0, chunk = 0, gen = 0, playing = false, timer = 0, useDefault = false;   // useDefault: the chosen voice failed on this device, so use the system default
-    const mark = (i) => { items.forEach((it) => it.node && it.node.classList.remove("ar-reading")); const n = items[i] && items[i].node; if (n) { n.classList.add("ar-reading"); const r = n.getBoundingClientRect(); if (follow && (r.top < 70 || r.bottom > innerHeight - 90)) n.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } };
+    let lastUser = 0; ["wheel", "touchstart", "touchmove", "keydown"].forEach((ev) => addEventListener(ev, () => { lastUser = Date.now(); }, { passive: true }));   // follow along never fights the reader: no auto-scroll for 4s after they scroll or touch
+    const mark = (i) => { items.forEach((it) => it.node && it.node.classList.remove("ar-reading")); const n = items[i] && items[i].node; if (n) { n.classList.add("ar-reading"); const r = n.getBoundingClientRect(); if (follow && Date.now() - lastUser > 4000 && (r.top < 70 || r.bottom > innerHeight - 90)) n.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } };
     const stopSpeech = () => { gen++; clearTimeout(timer); try { synth.cancel(); } catch (e) { /* ignore */ } };
     const finish = () => { playing = false; setPlaying(false); mark(-1); idx = 0; chunk = 0; showPos(0); };
     const speak = () => {
